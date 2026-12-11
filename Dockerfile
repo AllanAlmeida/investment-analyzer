@@ -10,7 +10,7 @@ COPY . .
 # de produzir sempre um binario amd64 que nao roda em ARM.
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /bin/investment-analyzer ./cmd/api
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN addgroup -S app && adduser -S app -G app
 
